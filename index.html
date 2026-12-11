@@ -171,12 +171,14 @@
       body.arrived .sky-message { opacity: 1; transform: translate(-50%, 0); }
       .congrats {
         margin: 0;
-        font-size: min(7.2vw, 32px);
+        font-size: min(6.6vw, 32px);
         font-weight: 800; letter-spacing: .03em; line-height: 1.35;
         color: #ffffff;
         text-shadow: 3px 3px 0 var(--rose-deep);
       }
-      .congrats span { display: block; }
+      /* each line is fixed: 「かりん！」/「10,000日おめでとうな！」,
+         and the second line never wraps 「な！」 onto its own row */
+      .congrats span { display: block; white-space: nowrap; }
       .aim {
         margin: 8px 0 0;
         font-size: clamp(19px, 5.6vw, 27px);
