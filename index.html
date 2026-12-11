@@ -785,6 +785,7 @@
         var scroll = { cloud: 0, hillFar: 0, hillNear: 0, tree: 0, ground: 0 };
         var kappaX = 24;          // left edge of the sprite, in dots
         var flagT = 0;            // 0 = flag not yet in sight, 1 = fully in view
+        var signDrift = 0;        // how far the signposts have flowed back after day 10,000
         var hopStart = -1;
         var timers = [];
         var runStart = null;
@@ -949,9 +950,14 @@
             }
           }
 
-          /* year signposts */
+          /* year signposts: planted in the ground, never dragged along
+             with the kappa. Their position is anchored to the kappa's
+             fixed running mark (24), not to kappaX, so when the kappa
+             walks on toward the 50,000 flag the 2026 signpost stays
+             where it was planted and flows backward with the scenery
+             (signDrift) until it leaves the screen. */
           signs.forEach(function (s) {
-            var sx = Math.round(kappaX + 10 + (s.frac - frac) * W * 3.1);
+            var sx = Math.round(24 + 10 + (s.frac - frac) * W * 3.1 - signDrift);
             if (sx < -22 || sx > W + 6) return;
             var passed = frac >= s.frac;
             ctx.fillStyle = '#a97c50';
@@ -1199,6 +1205,7 @@
           dispDay = 1;
           kappaX = 24;
           flagT = 0;
+          signDrift = 0;
           hopStart = -1;
           dust = [];
           renderCounter();
@@ -1264,6 +1271,18 @@
           var targetFlagT = (state === 'future' || state === 'ask' || state === 'spinning' || state === 'won') ? 1 : 0;
           if (reduced) flagT = targetFlagT;
           else flagT += Math.max(-dt / 2.4, Math.min(dt / 2.4, targetFlagT - flagT));
+
+          // Once frac stops at day 10,000, the planted signposts keep
+          // receding as the kappa walks on: at the pace they passed by
+          // during the run, slowed to the future walk's speed, so the
+          // 2026 signpost flows off the left edge just as the kappa
+          // turns around. It keeps drifting through ask/spinning/won
+          // only until it is fully off screen, which also covers a
+          // tap-skip straight past the future walk.
+          if (targetFlagT === 1) {
+            if (reduced) signDrift = 46;
+            else if (signDrift < 46) signDrift = Math.min(46, signDrift + 14 * dt);
+          }
 
           draw(dt);
         }
