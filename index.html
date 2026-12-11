@@ -152,26 +152,29 @@
       }
       body.ask .bubble { opacity: 1; transform: translate(-50%, 0); }
 
-      /* ---------- congrats written big across the sky ---------- */
+      /* ---------- congrats on a panel in the sky, clear of HUD and bubble ---------- */
       .sky-message {
         position: absolute; z-index: 3;
-        top: calc(90px + env(safe-area-inset-top, 0px));
-        left: 10px; right: 10px;
+        top: calc(94px + env(safe-area-inset-top, 0px));
+        left: 50%;
+        width: max-content;
+        max-width: calc(100% - 16px);
         text-align: center;
         pointer-events: none;
-        opacity: 0; transform: translateY(12px);
+        background: rgba(13, 52, 72, .5);
+        border: 3px solid rgba(255, 255, 255, .65);
+        box-shadow: 5px 5px 0 rgba(18, 46, 56, .35), inset 0 0 0 3px rgba(255, 255, 255, .14);
+        padding: 12px 18px 14px;
+        opacity: 0; transform: translate(-50%, 12px);
         transition: opacity .4s ease, transform .4s steps(6);
       }
-      body.arrived .sky-message { opacity: 1; transform: translateY(0); }
+      body.arrived .sky-message { opacity: 1; transform: translate(-50%, 0); }
       .congrats {
         margin: 0;
-        font-size: min(7.6vw, 34px);
+        font-size: min(7.2vw, 32px);
         font-weight: 800; letter-spacing: .03em; line-height: 1.35;
         color: #ffffff;
-        text-shadow:
-          2px 2px 0 rgba(23, 78, 105, .65), -2px 2px 0 rgba(23, 78, 105, .65),
-          2px -2px 0 rgba(23, 78, 105, .65), -2px -2px 0 rgba(23, 78, 105, .65),
-          4px 4px 0 var(--rose-deep);
+        text-shadow: 3px 3px 0 var(--rose-deep);
       }
       .congrats span { display: block; }
       .aim {
@@ -180,10 +183,7 @@
         font-weight: 800; letter-spacing: .16em; text-indent: .16em;
         white-space: nowrap;
         color: #ffe066;
-        text-shadow:
-          2px 2px 0 rgba(122, 74, 18, .8), -2px 2px 0 rgba(122, 74, 18, .8),
-          2px -2px 0 rgba(122, 74, 18, .8), -2px -2px 0 rgba(122, 74, 18, .8),
-          3px 3px 0 rgba(23, 78, 105, .5);
+        text-shadow: 2px 2px 0 rgba(122, 74, 18, .85);
         display: none;
       }
       body.future .aim, body.ask .aim { display: block; animation: aimBob .8s steps(2) infinite alternate; }
@@ -385,7 +385,7 @@
       @media (max-height: 560px) {
         .date { font-size: 11px; }
         .count { font-size: 24px; }
-        .sky-message { top: calc(68px + env(safe-area-inset-top, 0px)); }
+        .sky-message { top: calc(74px + env(safe-area-inset-top, 0px)); padding: 8px 14px 10px; }
         .congrats { font-size: min(5.6vw, 25px); line-height: 1.3; }
         .aim { margin-top: 4px; font-size: 19px; }
         .bubble { top: calc(58dvh - 80px); font-size: 14px; padding: 8px 12px; }
@@ -593,34 +593,37 @@
           '....ggg....ggg....',
           '....ggg....ggg....'
         ];
+        /* Waving: the raised arm runs straight up beside the body and joins
+           at a full shoulder, and the torso's right edge stays filled all
+           the way down, so the body never looks shaved where the arm lifts. */
         var FRONT_WAVE = [
-          '....Y..Y..Y..Y.aa.',
-          '....YYYYYYYYYY.aa.',
-          '.....YYYYYYYYaa...',
-          '.....GGGGGGGGaa...',
-          '...GGGGGGGGGGGGa..',
-          '..GGGGGGGGGGGGGG..',
-          '..GLGGGGGGGGGGGG..',
-          '..GKKGGGGGGGGKKG..',
-          '..GKKGYYYYYYGKKG..',
-          '..GGGGYYYYYYGGGG..',
-          '..GGGGYYYYYYGGGG..',
-          '..GGGGGYYYYGGGGG..',
-          '.aaGGGGGGGGGGGG...',
-          '.aaGGGGGGGGGGGG...',
-          '.aaGGGGGGGGGGGG...',
-          '.aaGGGGWWWWGGGG...',
-          '.aaGGGWWWWWWGGG...',
-          '.aaGGWWWWWWWWGG...',
-          '.aaGGWWWWWWWWGG...',
-          '.aaGGWWWWWWWWGG...',
-          '.aaGGWWWWWWWWGG...',
-          '..aGGWWWWWWWWGG...',
-          '....GGWWWWWWWWGG..',
-          '....GGGWWWWWWGGG..',
-          '.....GGGGGGGGGG...',
-          '....ggg....ggg....',
-          '....ggg....ggg....'
+          '....Y..Y..Y..Y..aa..',
+          '....YYYYYYYYYY..aa..',
+          '.....YYYYYYYY...aa..',
+          '.....GGGGGGGG...aa..',
+          '...GGGGGGGGGGGG.aa..',
+          '..GGGGGGGGGGGGGGaa..',
+          '..GLGGGGGGGGGGGGaa..',
+          '..GKKGGGGGGGGKKGaa..',
+          '..GKKGYYYYYYGKKGaa..',
+          '..GGGGYYYYYYGGGGaa..',
+          '..GGGGYYYYYYGGGGaa..',
+          '..GGGGGYYYYGGGGGaa..',
+          '.aaGGGGGGGGGGGGaa...',
+          '.aaGGGGGGGGGGGGGa...',
+          '.aaGGGGGGGGGGGGG....',
+          '.aaGGGGWWWWGGGGG....',
+          '.aaGGGWWWWWWGGGG....',
+          '.aaGGWWWWWWWWGGG....',
+          '.aaGGWWWWWWWWGGG....',
+          '.aaGGWWWWWWWWGGG....',
+          '.aaGGWWWWWWWWGGG....',
+          '..aGGWWWWWWWWGGG....',
+          '....GGWWWWWWWWGG....',
+          '....GGGWWWWWWGGG....',
+          '.....GGGGGGGGGG.....',
+          '....ggg....ggg......',
+          '....ggg....ggg......'
         ];
         function makeSprite(map) {
           var c = document.createElement('canvas');
@@ -779,7 +782,7 @@
         var frac = 0;
         var scroll = { cloud: 0, hillFar: 0, hillNear: 0, tree: 0, ground: 0 };
         var kappaX = 24;          // left edge of the sprite, in dots
-        var flagT = 0;            // 0 = far away, 1 = arrived at the flag
+        var flagT = 0;            // 0 = flag not yet in sight, 1 = fully in view
         var hopStart = -1;
         var timers = [];
         var runStart = null;
@@ -961,30 +964,30 @@
             drawDigits(String(s.year), sx + 2, gy - 11, passed ? '#ffffff' : '#8a5a3b');
           });
 
-          /* goal flag */
-          var flagScale = 0.55 + 0.45 * flagT;
-          var flagX = Math.round(lerp(W - 13, W - 40, flagT));
-          var poleH = Math.round(36 * flagScale);
-          var clothW = Math.round(31 * flagScale);
-          var clothH = Math.round(13 * flagScale);
-          ctx.globalAlpha = 0.75 + 0.25 * flagT;
-          ctx.fillStyle = '#8a6544';
-          ctx.fillRect(flagX, feetY - poleH, 2, poleH);
-          ctx.fillStyle = '#d9a441';
-          ctx.fillRect(flagX - 1, feetY - poleH - 3, 4, 3);
-          for (var cx2 = 0; cx2 < clothW; cx2++) {
-            var wave = Math.round(Math.sin(animT * 0.006 + cx2 * 0.45) * 1.4 * flagT);
-            var taper = Math.round((cx2 / clothW) * 3 * flagScale);
-            ctx.fillStyle = cx2 % 6 === 5 ? '#c93f63' : '#e2607e';
-            ctx.fillRect(flagX + 2 + cx2, feetY - poleH + wave + taper, 1, clothH - taper * 2);
+          /* 50,000-day flag: nowhere to be seen during the run. Only after
+             the 10,000th day, past the 2026 signpost, does it first slide
+             in from the right as the kappa walks on toward it. */
+          if (flagT > 0) {
+            var flagEase = flagT * flagT * (3 - 2 * flagT);
+            var flagScale = 0.82 + 0.18 * flagEase;
+            var flagX = Math.round(lerp(W + 8, W - 40, flagEase));
+            var poleH = Math.round(36 * flagScale);
+            var clothW = Math.round(31 * flagScale);
+            var clothH = Math.round(13 * flagScale);
+            ctx.fillStyle = '#8a6544';
+            ctx.fillRect(flagX, feetY - poleH, 2, poleH);
+            ctx.fillStyle = '#d9a441';
+            ctx.fillRect(flagX - 1, feetY - poleH - 3, 4, 3);
+            for (var cx2 = 0; cx2 < clothW; cx2++) {
+              var wave = Math.round(Math.sin(animT * 0.006 + cx2 * 0.45) * 1.4 * flagT);
+              var taper = Math.round((cx2 / clothW) * 3 * flagScale);
+              ctx.fillStyle = cx2 % 6 === 5 ? '#c93f63' : '#e2607e';
+              ctx.fillRect(flagX + 2 + cx2, feetY - poleH + wave + taper, 1, clothH - taper * 2);
+            }
+            if (flagT > 0.6) {
+              drawDigits('50000', flagX + 6, feetY - poleH + 4, '#ffffff');
+            }
           }
-          if (flagT > 0.55) {
-            drawDigits('50000', flagX + 6, feetY - poleH + 4, '#ffffff');
-          } else {
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(flagX + 6, feetY - poleH + 3, 3, 3);
-          }
-          ctx.globalAlpha = 1;
 
           /* seasonal particles: petals / sparkles / leaves / snow */
           ctx.fillStyle = pal.particle;
@@ -1034,7 +1037,8 @@
           // shadow
           ctx.fillStyle = 'rgba(35,70,50,.28)';
           var shW = hop < -3 ? 10 : 15;
-          ctx.fillRect(kx + Math.round((sprite.width - shW) / 2), feetY + 1, shW, 2);
+          // shadow stays centered on the body, not on the wider waving sprite
+          ctx.fillRect(kx + 9 - Math.round(shW / 2), feetY + 1, shW, 2);
           if (sway !== 0) {
             // upper body rocks over the little feet, which stay planted
             ctx.drawImage(sprite, 0, 0, sprite.width, 24, kx + sway, ky, sprite.width, 24);
@@ -1256,7 +1260,8 @@
           if (Math.abs(targetKappaX - kappaX) <= kStep) kappaX = targetKappaX;
           else kappaX += Math.sign(targetKappaX - kappaX) * kStep;
           var targetFlagT = (state === 'future' || state === 'ask' || state === 'spinning' || state === 'won') ? 1 : 0;
-          flagT += Math.max(-dt / 2.6, Math.min(dt / 2.6, targetFlagT - flagT));
+          if (reduced) flagT = targetFlagT;
+          else flagT += Math.max(-dt / 2.4, Math.min(dt / 2.4, targetFlagT - flagT));
 
           draw(dt);
         }
